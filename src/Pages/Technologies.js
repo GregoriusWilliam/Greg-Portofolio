@@ -1,106 +1,97 @@
 import React, { useState } from "react";
 import { techStackDetails } from "../Details";
 
+const {
+  html,
+  css,
+  js,
+  react,
+  clanguage,
+  tailwind,
+  java,
+  csharp,
+  vscode,
+  git,
+  github,
+  figma,
+  nodejs,
+  express,
+  postgresql,
+  php,
+  quasar,
+  kotlin,
+  vuejs,
+  docker,
+  postman,
+} = techStackDetails;
+
+const SKILLS = [
+  { icon: clanguage, title: "C" },
+  { icon: java, title: "Java" },
+  { icon: csharp, title: "C#" },
+  { icon: html, title: "HTML5" },
+  { icon: css, title: "CSS3" },
+  { icon: js, title: "JavaScript" },
+  { icon: react, title: "React" },
+  { icon: nodejs, title: "Node.js" },
+  { icon: express, title: "Express.js" },
+  { icon: postgresql, title: "PostgreSQL" },
+  { icon: php, title: "PHP" },
+  { icon: quasar, title: "Quasar" },
+  { icon: tailwind, title: "Tailwind CSS" },
+  { icon: kotlin, title: "Kotlin" },
+  { icon: vuejs, title: "Vue.js" },
+];
+
+const TOOLS = [
+  { icon: vscode, title: "VS Code" },
+  { icon: git, title: "Git" },
+  { icon: github, title: "GitHub" },
+  { icon: figma, title: "Figma" },
+  { icon: docker, title: "Docker" },
+  { icon: postman, title: "Postman" },
+];
+
 function Technologies() {
-  const {
-    html,
-    css,
-    js,
-    react,
-    clanguage,
-    tailwind,
-    java,
-    csharp,
-    vscode,
-    git,
-    github,
-    figma,
-    nodejs,
-    express,
-    postgresql,
-    php,
-    quasar,
-  } = techStackDetails;
-
-  
-  const [activeTab, setActiveTab] = useState("skills");
-
-  const skills = [
-    { icon: clanguage, title: "C" },
-    { icon: java, title: "Java" },
-    { icon: csharp, title: "C#" },
-    { icon: html, title: "HTML5" },
-    { icon: css, title: "CSS3" },
-    { icon: js, title: "JavaScript" },
-    { icon: react, title: "React" },
-    { icon: nodejs, title: "Node.js" },
-    { icon: express, title: "Express.js" },
-    { icon: postgresql, title: "PostgreSQL" },
-    { icon: php, title: "PHP" },
-    { icon: quasar, title: "Quasar" },
-    { icon: tailwind, title: "Tailwind CSS" },
-  ];
-
-  const tools = [
-    { icon: vscode, title: "VS Code" },
-    { icon: git, title: "Git" },
-    { icon: github, title: "Github" },
-    { icon: figma, title: "Figma" },
-  ];
+  const [tab, setTab] = useState("skills");
+  const items = tab === "skills" ? SKILLS : TOOLS;
 
   return (
-    <main className="bg-dave-deep/90 py-10 md:py-20 px-4">
-      <section className="container mx-auto max-w-6xl">
-        <div className="text-center mb-10 md:mb-16">
-          <h1 className="text-3xl md:text-6xl font-title text-dave-sun tracking-widest drop-shadow-lg">
-            INVENTORY: SKILLS & TOOLS
-          </h1>
-          <p className="font-pixel text-lg md:text-2xl text-dave-teal mt-4 uppercase">
-            Equip your project with these high-quality ingredients
-          </p>
-        </div>
+    <div className="p-5 md:p-7">
+      <div className="flex gap-2 mb-6">
+        {["skills", "tools"].map((t) => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            className={`px-4 py-1.5 rounded-md border-2 border-ink font-title text-xs tracking-widest transition-all ${
+              tab === t
+                ? "bg-[#c4b5fd] shadow-pop-sm -translate-y-0.5"
+                : "bg-white hover:bg-[#c4b5fd]/40"
+            }`}
+          >
+            {t.toUpperCase()}
+          </button>
+        ))}
+      </div>
 
-        {/* Tab Navigation (Game Style) */}
-        <div className="flex justify-center gap-0 mb-8 md:mb-12">
-          {["skills", "tools"].map((tab) => (
-            <button
-              key={tab}
-              className={`px-4 py-2 md:px-8 md:py-4 font-title text-sm md:text-xl border-4 border-black transition-all ${
-                activeTab === tab
-                  ? "bg-dave-sun text-black -translate-y-1 shadow-[0_4px_0_0_rgba(0,0,0,1)]"
-                  : "bg-gray-800 text-gray-400 hover:bg-gray-700"
-              }`}
-              onClick={() => setActiveTab(tab)}
-            >
-              {tab.toUpperCase()}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-8">
-          {(activeTab === "skills" ? skills : tools).map((item, index) => (
-            <div
-              key={index}
-              className="bg-gray-900/80 p-2 md:p-4 pixel-border hover:scale-110 transition-transform duration-200 group relative"
-            >
-              <div className="absolute -top-2 -right-2 w-5 h-5 md:w-6 md:h-6 bg-dave-coral rounded-full border-2 border-black flex items-center justify-center font-pixel text-white text-[10px] md:text-xs z-10">
-                Lv.1
-              </div>
-              <div className="aspect-square flex items-center justify-center bg-white/5 pixel-border border-white/10 p-2 md:p-4">
-                <img
-                  src={item.icon}
-                  alt={item.title}
-                  className="w-full h-full object-contain filter drop-shadow-lg group-hover:rotate-12 transition-transform"
-                />
-              </div>
-              <p className="mt-2 md:mt-4 font-pixel text-sm md:text-xl text-white text-center uppercase tracking-tighter truncate">
-                {item.title}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </main>
+      {/* key remounts the grid so the stagger animation replays on every tab switch */}
+      <div key={tab} className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+        {items.map((item, i) => (
+          <div
+            key={item.title}
+            className="group flex flex-col items-center gap-2 rounded-xl border-2 border-ink bg-white p-3 shadow-pop-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-pop anim-fade-up"
+            style={{ animationDelay: `${i * 40}ms` }}
+          >
+            <img
+              src={item.icon}
+              alt=""
+              className="w-10 h-10 object-contain transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6"
+            />
+            <span className="font-pixel text-lg leading-none text-center">{item.title}</span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

@@ -4,28 +4,23 @@ import { projectDetails } from "../Details";
 
 function Projects() {
   return (
-    <main className="container mx-auto max-w-5xl pt-10 mb-20 px-4">
-      <section>
-        <h1 className="text-2xl text-dark-heading dark:text-light-heading md:text-4xl xl:text-5xl xl:leading-tight font-bold mb-8 text-center">
-          Projects
-        </h1>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 items-stretch">
-          {React.Children.toArray(
-            projectDetails.map((project) => (
-              <Project
-                title={project.title}
-                image={project.image}
-                description={project.description}
-                techstack={project.techstack}
-                previewLink={project.previewLink}
-                githubLink={project.githubLink}
-              />
-            ))
-          )}
-        </div>
-      </section>
-    </main>
+    <div className="p-5 md:p-7">
+      <h3 className="mb-6 inline-block px-3 py-1 rounded-md border-2 border-ink bg-[#ffb3a7] font-title text-xs tracking-widest shadow-pop-sm anim-fade-up">
+        {projectDetails.length} PROJECTS
+      </h3>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        {projectDetails.map((project, i) => (
+          <Project
+            key={project.title}
+            index={i}
+            title={project.title}
+            image={project.image}
+            description={project.description}
+            techstack={project.techstack}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 

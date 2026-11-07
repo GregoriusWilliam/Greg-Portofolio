@@ -1,37 +1,31 @@
 import React from "react";
 
-function Work({ position, company, location, type, duration, description }) {
+function Work({ position, company, location, type, duration, description, accent = "#ffd23f" }) {
   return (
-    <article className="relative pl-8 pb-12 border-l-4 border-black last:pb-0">
-      {/* Timeline Dot (Harpoon/Anchor style) */}
-      <div className="absolute -left-[14px] top-0 w-6 h-6 bg-dave-coral pixel-border rotate-45"></div>
+    <article className="relative pl-7 pb-8 last:pb-0 border-l-2 border-ink/30 ml-2">
+      <div
+        className="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-ink"
+        style={{ background: accent }}
+      />
 
-      <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
         <div>
-          <h1 className="text-2xl font-title text-white tracking-tight">
-            {position}
-          </h1>
-          <div className="flex items-center gap-2 mt-1">
-            <span className="font-pixel text-2xl text-dave-sun">{company}</span>
-            <span className="text-gray-500 font-pixel text-2xl">{"//"}</span>
-            <span className="font-pixel text-xl text-dave-teal uppercase">{location}</span>
-          </div>
+          <h3 className="text-base md:text-lg font-semibold leading-snug">{position}</h3>
+          <p className="text-sm text-ink/70 mt-0.5">
+            {company} · {location}
+          </p>
         </div>
-        <div className="flex flex-col items-start md:items-end gap-2">
-          <span className="px-3 py-1 font-pixel text-lg bg-white/10 text-dave-sun pixel-border">
-            {type || "FULL_TIME"}
-          </span>
-          <span className="font-pixel text-xl text-gray-400">
-            [{duration}]
-          </span>
+        <div className="flex sm:flex-col items-center sm:items-end gap-2">
+          {type && (
+            <span className="px-2 py-[2px] rounded-md border-2 border-ink bg-white font-pixel text-lg leading-tight shadow-pop-sm">
+              {type}
+            </span>
+          )}
+          <span className="font-pixel text-xl text-ink/70 leading-none">{duration}</span>
         </div>
       </div>
 
-      {description && (
-        <p className="mt-4 font-pixel text-xl text-white/80 leading-snug max-w-3xl italic">
-          > {description}
-        </p>
-      )}
+      {description && <p className="mt-3 text-sm leading-relaxed text-ink/80">{description}</p>}
     </article>
   );
 }

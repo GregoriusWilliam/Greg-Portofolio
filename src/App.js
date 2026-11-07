@@ -1,88 +1,128 @@
-import React, { useState, useEffect } from "react";  
-import Header from "./Components/Header";
-import Footer from "./Components/Footer";
+import React, { useState, useCallback, useRef } from "react";
 
+import { APPS } from "./apps";
+import BootScreen from "./Components/BootScreen";
+import SkyBackground from "./Components/SkyBackground";
+import MenuBar from "./Components/MenuBar";
+import DesktopIcon from "./Components/DesktopIcon";
+import Dock from "./Components/Dock";
+import Window from "./Components/Window";
 import Home from "./Pages/Home";
-import About from "./Pages/About";
-import Experience from "./Pages/Experience";
-import Projects from "./Pages/Projects";
-import Technologies from "./Pages/Technologies";
+
+const BASE_Z = 20;
 
 function App() {
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [booted, setBooted] = useState(false);
+  // windows[id] = { minimized, maximized, z, order }; absent = closed
+  const [windows, setWindows] = useState({});
+  const [focusedId, setFocusedId] = useState(null);
+  const zCounter = useRef(BASE_Z);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (window.scrollY / totalHeight) * 100;
-      setScrollProgress(progress);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+  const nextZ = useCallback(() => {
+    zCounter.current += 1;
+    return zCounter.current;
   }, []);
 
+  const focus = useCallback(
+    (id) => {
+      setFocusedId(id);
+      setWindows((w) => (w[id] ? { ...w, [id]: { ...w[id], z: nextZ() } } : w));
+    },
+    [nextZ]
+  );
+
+  const open = useCallback(
+    (id) => {
+      setWindows((w) => {
+        const z = nextZ();
+        if (w[id]) return { ...w, [id]: { ...w[id], minimized: false, z } };
+        return { ...w, [id]: { minimized: false, maximized: false, z, order: Object.keys(w).length } };
+      });
+      setFocusedId(id);
+    },
+    [nextZ]
+  );
+
+  const close = useCallback((id) => {
+    setWindows((w) => {
+      const { [id]: _removed, ...rest } = w;
+      return rest;
+    });
+    setFocusedId((f) => (f === id ? null : f));
+  }, []);
+
+  const minimize = useCallback((id) => {
+    setWindows((w) => (w[id] ? { ...w, [id]: { ...w[id], minimized: true } } : w));
+    setFocusedId((f) => (f === id ? null : f));
+  }, []);
+
+  const toggleMaximize = useCallback((id) => {
+    setWindows((w) => (w[id] ? { ...w, [id]: { ...w[id], maximized: !w[id].maximized } } : w));
+  }, []);
+
+  // Dock behaviour: closed -> open, minimized -> restore, focused -> minimize, background -> focus
+  const toggleFromDock = useCallback(
+    (id) => {
+      const w = windows[id];
+      if (!w) return open(id);
+      if (w.minimized) return open(id);
+      if (focusedId === id) return minimize(id);
+      return focus(id);
+    },
+    [windows, focusedId, open, minimize, focus]
+  );
+
+  const activeTitle = focusedId ? APPS.find((a) => a.id === focusedId)?.title : null;
+  const hasVisibleWindow = Object.values(windows).some((w) => !w.minimized);
+
   return (
-    <div className="App selection:bg-dave-sun selection:text-black">
-      <Header />
+    <div className="relative h-full w-full overflow-hidden">
+      <SkyBackground />
 
-      <main className="bg-black">
-        {/* UNDERWATER PHASE */}
-        <section id="home" className="min-h-screen">
-          <Home />
-        </section>
+      {booted && (
+        <>
+          <MenuBar activeTitle={activeTitle} />
 
-        <section id="about" className="bg-dave-deep border-t-8 border-black">
-          <About />
-        </section>
-
-        <section id="experience" className="bg-dave-deep/90 border-t-8 border-black">
-          <Experience />
-        </section>
-
-        <section id="technologies" className="bg-dave-deep/80 border-t-8 border-black">
-          <Technologies />
-        </section>
-
-        {/* SUSHI BAR PHASE */}
-        <section id="projects" className="bancho-scenery border-t-8 border-dave-sun pt-20 relative">
-          {/* Decorative Lanterns */}
-          <div className="absolute top-10 left-10 w-12 h-16 bg-bancho-red pixel-border lantern-glow hidden md:block">
-            <div className="w-full h-2 bg-black absolute top-2"></div>
-            <div className="font-pixel text-white text-center mt-6 text-xs">SUSHI</div>
-          </div>
-          <div className="absolute top-10 right-10 w-12 h-16 bg-bancho-red pixel-border lantern-glow hidden md:block">
-            <div className="w-full h-2 bg-black absolute top-2"></div>
-            <div className="font-pixel text-white text-center mt-6 text-xs">OPEN</div>
-          </div>
-
-          <div className="container mx-auto px-4 py-20 relative z-10">
-            <div className="text-center mb-10">
-              <h1 className="text-4xl md:text-6xl font-title text-dave-sun tracking-widest drop-shadow-lg">
-                TODAY'S SPECIALS
-              </h1>
-              <p className="font-pixel text-2xl text-bancho-rice mt-4 uppercase italic">
-                Freshly caught and ready for service
-              </p>
+          {/* Desktop icons */}
+          <div className="absolute inset-x-0 top-8 bottom-0 overflow-hidden" onPointerDown={() => setFocusedId(null)}>
+            <div className="grid grid-cols-3 justify-items-center gap-3 px-4 pt-6 md:absolute md:left-6 md:top-5 md:bottom-5 md:flex md:flex-col md:flex-wrap md:content-start md:justify-between md:gap-x-2 md:gap-y-1 md:p-0">
+              {APPS.map((app, i) => (
+                <DesktopIcon key={app.id} app={app} delay={200 + i * 120} active={focusedId === app.id} onOpen={open} />
+              ))}
             </div>
-            <Projects />
+
+            <div className="pointer-events-none mt-8 md:mt-0 md:absolute md:inset-0 md:flex md:items-center md:justify-center">
+              <Home hidden={hasVisibleWindow} />
+            </div>
           </div>
-        </section>
-      </main>
 
-      <Footer />
+          {/* Windows */}
+          {APPS.filter((a) => windows[a.id]).map((app) => {
+            const w = windows[app.id];
+            return (
+              <Window
+                key={app.id}
+                app={app}
+                index={w.order % 5}
+                zIndex={w.z}
+                focused={focusedId === app.id}
+                minimized={w.minimized}
+                maximized={w.maximized}
+                onFocus={() => focusedId !== app.id && focus(app.id)}
+                onClose={() => close(app.id)}
+                onMinimize={() => minimize(app.id)}
+                onToggleMaximize={() => toggleMaximize(app.id)}
+              >
+                <app.Component />
+              </Window>
+            );
+          })}
 
-      {/* OXYGEN BAR (Scroll Progress) */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-64 h-8 bg-gray-900 pixel-border z-50 flex items-center px-1">
-        <div className="absolute -left-12 font-pixel text-white text-xl">O2</div>
-        <div 
-          className={`h-4 transition-all duration-300 ${scrollProgress < 20 ? 'bg-red-500 animate-pulse' : 'bg-dave-teal'}`}
-          style={{ width: `${Math.max(scrollProgress, 5)}%` }}
-        ></div>
-        <div className="absolute -right-16 font-pixel text-white text-xl">
-          {Math.round(scrollProgress)}%
-        </div>
-      </div>
+          <Dock apps={APPS} windows={windows} onToggle={toggleFromDock} />
+        </>
+      )}
+
+      {!booted && <BootScreen onDone={() => setBooted(true)} />}
     </div>
   );
 }

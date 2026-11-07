@@ -4,55 +4,37 @@ import { personalDetails, eduDetails } from "../Details";
 
 function About() {
   return (
-    <main className="container mx-auto max-w-4xl pt-24 pb-20 px-4">
-      <section className="mb-20">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="h-2 w-16 bg-dave-sun pixel-border"></div>
-          <h1 className="text-3xl md:text-5xl font-title text-dave-sun uppercase tracking-widest drop-shadow-md">
-            About Me
-          </h1>
-        </div>
-        
-        <div className="flex flex-col md:flex-row items-center gap-10 bg-black/40 p-6 md:p-8 pixel-border">
-          {personalDetails.img && (
-            <div className="w-48 h-48 md:w-64 md:h-64 flex-shrink-0 overflow-hidden pixel-border border-dave-sun shadow-2xl">
-              <img 
-                src={personalDetails.img} 
-                alt={personalDetails.name} 
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
-          <div className="flex-grow">
-            <p className="font-pixel text-2xl md:text-3xl text-white leading-tight text-center md:text-left">
-              {personalDetails.about}
-            </p>
-          </div>
+    <div className="p-5 md:p-7">
+      <section className="flex flex-col sm:flex-row items-center sm:items-start gap-6 anim-fade-up">
+        {personalDetails.img && (
+          <img
+            src={personalDetails.img}
+            alt={personalDetails.name}
+            className="w-36 h-36 md:w-44 md:h-44 shrink-0 rounded-2xl border-2 border-ink shadow-pop object-cover"
+          />
+        )}
+        <div className="text-center sm:text-left">
+          <h2 className="text-xl md:text-2xl font-bold leading-tight">{personalDetails.name}</h2>
+          <p className="mt-3 text-sm md:text-base leading-relaxed text-ink/80">{personalDetails.about}</p>
         </div>
       </section>
 
-      <section>
-        <div className="flex items-center gap-4 mb-12">
-          <div className="h-2 w-16 bg-dave-sun pixel-border"></div>
-          <h1 className="text-3xl md:text-5xl font-title text-dave-sun uppercase tracking-widest drop-shadow-md">
-            Education
-          </h1>
-        </div>
-        <div className="ml-4">
-          {React.Children.toArray(
-            eduDetails.map(({ Position, University, Location, Duration }) => (
-              <Work
-                position={Position}
-                company={University}
-                location={Location}
-                duration={Duration}
-                type="ACADEMIC"
-              />
-            ))
-          )}
-        </div>
+      <section className="mt-8 anim-fade-up" style={{ animationDelay: "150ms" }}>
+        <h3 className="mb-5 inline-block px-3 py-1 rounded-md border-2 border-ink bg-sun font-title text-xs tracking-widest shadow-pop-sm">
+          EDUCATION
+        </h3>
+        {eduDetails.map(({ Position, University, Location, Duration }) => (
+          <Work
+            key={`${University}-${Position}`}
+            position={Position}
+            company={University}
+            location={Location}
+            duration={Duration}
+            type="Academic"
+          />
+        ))}
       </section>
-    </main>
+    </div>
   );
 }
 

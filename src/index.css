@@ -1,127 +1,295 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Condensed:wght@700&family=Silkscreen:wght@400;700&family=VT323&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.max-width {
-  @apply lg:mx-auto lg:px-24 xl:px-48 px-5;
-}
-
-.bg-dave-gradient {
-  background: linear-gradient(to bottom, #00A3AD, #003B5C);
-}
-
-.text-pixel {
-  font-family: 'VT323', monospace;
-}
-
-.text-title {
-  font-family: 'Silkscreen', cursive;
-}
-
-.pixel-border {
-  border: 4px solid #000;
-  box-shadow: 4px 0 #000, -4px 0 #000, 0 4px #000, 0 -4px #000;
-}
-
-.pixel-border-white {
-  border: 4px solid #fff;
-  box-shadow: 4px 0 #fff, -4px 0 #fff, 0 4px #fff, 0 -4px #fff;
-}
-
-.bubble {
-  position: absolute;
-  bottom: -100px;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: float-up var(--duration) linear infinite;
-  opacity: 0;
-}
-
-@keyframes float-up {
-  0% {
-    transform: translateY(0) translateX(0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.5;
-  }
-  90% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateY(-110vh) translateX(var(--drift));
-    opacity: 0;
-  }
-}
-
-@keyframes fish-swim {
-  0% { transform: translateX(-100px) scaleX(1); }
-  45% { transform: translateX(110vw) scaleX(1); }
-  50% { transform: translateX(110vw) scaleX(-1); }
-  95% { transform: translateX(-100px) scaleX(-1); }
-  100% { transform: translateX(-100px) scaleX(1); }
-}
-
-.animate-fish-swim {
-  animation: fish-swim 20s linear infinite;
-}
-
-.bancho-scenery {
-  background-image: 
-    linear-gradient(rgba(45, 27, 20, 0.9), rgba(45, 27, 20, 0.95)),
-    repeating-linear-gradient(90deg, #2D1B14, #2D1B14 50px, #3a231a 50px, #3a231a 100px);
-  position: relative;
-}
-
-.bancho-scenery::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 20px;
-  background: #E63946;
-  box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
-  z-index: 10;
-}
-
-.lantern-glow {
-  box-shadow: 0 0 30px 10px rgba(249, 224, 118, 0.2);
-}
-
-.bg-sunset-gradient {
-  background: linear-gradient(to bottom, #ff7e5f, #feb47b, #6a11cb, #2575fc, #003B5C);
-}
-
-.beach-sand {
-  background: #f0d5a3;
-  position: relative;
-}
-
-@keyframes wave {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-wave {
-  animation: wave 4s ease-in-out infinite;
-}
-
-.sunset-glow {
-  box-shadow: 0 0 100px 50px rgba(255, 126, 95, 0.3);
-}
-
-.section {
-  @apply pt-28 xl:pt-28 2xl:pt-44;
+html,
+body,
+#root {
+  height: 100%;
 }
 
 body {
-  overflow-x: hidden;
-  image-rendering: pixelated;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  background: #8ecbff;
+  -webkit-font-smoothing: antialiased;
 }
 
-body::-webkit-scrollbar {
-  display: none;
+/* ---------- Sky / desktop background ---------- */
+.sky-bg {
+  background: linear-gradient(180deg, #7cc4ff 0%, #b8e0ff 55%, #e9f6ff 100%);
+}
+
+.sky-grid {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.sun {
+  background: radial-gradient(circle, #fff6b8 0%, #ffe37a 55%, #ffd23f 100%);
+  box-shadow: 0 0 80px 30px rgba(255, 226, 120, 0.55);
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  background: #fff;
+  border-radius: 999px;
+  animation: cloudDrift var(--dur, 60s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud::before {
+  width: 48%;
+  height: 170%;
+  top: -75%;
+  left: 14%;
+}
+.cloud::after {
+  width: 34%;
+  height: 125%;
+  top: -45%;
+  right: 14%;
+}
+
+.plane {
+  position: absolute;
+  left: 0;
+  animation: planeFly 38s linear infinite;
+  will-change: transform;
+}
+.plane-prop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: propSpin 0.12s linear infinite;
+}
+.plane-scarf {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: scarfFlap 0.35s ease-in-out infinite;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes cloudDrift {
+  from {
+    transform: translateX(-45vw);
+  }
+  to {
+    transform: translateX(115vw);
+  }
+}
+
+@keyframes planeFly {
+  0% {
+    transform: translate(-45vw, 6px) rotate(-2deg);
+  }
+  50% {
+    transform: translate(40vw, -14px) rotate(1deg);
+  }
+  100% {
+    transform: translate(115vw, 4px) rotate(-2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) translateY(16px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popOut {
+  to {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-70px) scale(0.8);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.05);
+  }
+  75% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dockPopUp {
+  0% {
+    opacity: 0;
+    transform: translateY(120%);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-8%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes propSpin {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.25);
+  }
+}
+
+@keyframes scarfFlap {
+  0%,
+  100% {
+    transform: rotate(-6deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(8deg) scaleX(0.85);
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes iconWobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(8deg) scale(1.08);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Animation helpers ---------- */
+.anim-pop-in {
+  animation: popIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.anim-pop-out {
+  animation: popOut 0.18s ease-in both;
+}
+.anim-fade-up {
+  animation: fadeUp 0.55s ease-out both;
+}
+.anim-icon-drop {
+  animation: iconDrop 0.8s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.anim-dock-up {
+  animation: dockPopUp 0.7s cubic-bezier(0.3, 0.9, 0.3, 1.1) both;
+}
+.anim-float {
+  animation: floatY 3s ease-in-out infinite;
+}
+.anim-blink {
+  animation: blink 1s steps(2) infinite;
+}
+.hover-wobble:hover .wobble-target {
+  animation: iconWobble 0.5s ease-in-out;
+}
+
+/* Thin retro scrollbar inside windows */
+.os-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.os-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 2px solid #0f172a;
+}
+.os-scroll::-webkit-scrollbar-thumb {
+  background: #7cc4ff;
+  border: 2px solid #0f172a;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .plane,
+  .sun,
+  .anim-float,
+  .plane-prop,
+  .plane-scarf {
+    animation: none;
+  }
+  .anim-pop-in,
+  .anim-fade-up,
+  .anim-icon-drop,
+  .anim-dock-up {
+    animation-duration: 0.01s;
+  }
 }
