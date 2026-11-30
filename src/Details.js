@@ -19,7 +19,10 @@ import projectImage1 from "./assets/projects/project1.png";
 import projectImage2 from "./assets/projects/project2.png";
 import projectImage3 from "./assets/projects/project3.png";
 import projectImage4 from "./assets/projects/project4.png";
-import projectImage5 from "./assets/projects/project5.jpeg";
+import projectImage5 from "./assets/projects/project5-admin.png";
+import projectImage5b from "./assets/projects/project5-settings.jpeg";
+import projectImage5c from "./assets/projects/project5-upload.jpeg";
+import projectImage6 from "./assets/projects/project6.png";
 
 import profile from "./assets/profile.jpg"; // You can add your photo here
 
@@ -101,16 +104,23 @@ export const projectDetails = [
     techstack: "Express.js, Quasar, Node.js",
   },
   {
-    title: "AXL Short Video",
+    title: "Short Video Platform",
     image: projectImage5,
-    description: `Short video platform for a client, inspired by TikTok. Admin and Mobile apps are built with Kotlin and Jetpack Compose, while the backend is built with Express.js and PostgreSQL. The web admin panel is built with Quasar and Pinia.`,
+    images: [projectImage5, projectImage5b, projectImage5c],
+    description: `Short video platform inspired by TikTok. Admin and Mobile apps are built with Kotlin and Jetpack Compose, while the backend is built with Express.js and PostgreSQL. The web admin panel is built with Quasar and Pinia.`,
     techstack: "Kotlin, Jetpack Compose, Express.js, PostgreSQL, Quasar, Pinia, Docker",
   },
   {
-    title: "Onero Internal System (Oisy)",
+    title: "Internal System",
     image: projectImage4,
-    description: `Internal admin platform for Onero Solution, built with Quasar for admin.`,
+    description: `Internal admin platform built with Quasar for admin.`,
     techstack: "Vue.js, Quasar, Pinia, Vitest",
+  },
+  {
+    title: "Self-Serve Advertising Platform",
+    image: projectImage6,
+    description: `A full-stack self-serve ad platform where advertisers buy credit packages, create and target campaigns across in-house publisher channels, pay via a wallet payment gateway, and track performance. Admins review ad creatives, manage placements and CPM rates, and oversee transactions. Backend uses Express and PostgreSQL with Redis/BullMQ background jobs; the SPA is built with Vue and Quasar; the whole stack ships with Docker.`,
+    techstack: "Vue.js, Quasar, Express.js, PostgreSQL, Redis, Docker",
   },
 ];
 

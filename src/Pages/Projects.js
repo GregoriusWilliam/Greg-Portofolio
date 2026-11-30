@@ -15,6 +15,7 @@ function Projects() {
             index={i}
             title={project.title}
             image={project.image}
+            images={project.images}
             description={project.description}
             techstack={project.techstack}
           />
