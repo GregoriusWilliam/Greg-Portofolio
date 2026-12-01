@@ -4,7 +4,6 @@ import js from "./assets/techstack/js.png";
 import clanguage from "./assets/techstack/clanguage.png";
 import react from "./assets/techstack/react.png";
 import java from "./assets/techstack/java.png";
-import csharp from "./assets/techstack/csharp.png";
 import tailwind from "./assets/techstack/tailwind.png";
 import vscode from "./assets/techstack/vscode.png";
 import github from "./assets/techstack/github.png";
@@ -30,7 +29,7 @@ export const personalDetails = {
   name: "Gregorius William Koswari",
   tagline: "Crafting clean and functional web experiences.",
   img: profile, 
-  about: `Computer Science student at Binus University with a focus on full-stack web development. I am passionate about building clean, functional, and scalable applications that provide a great user experience.`,
+  about: `Computer Science undergraduate at Bina Nusantara University, experienced in building and maintaining full-stack web and mobile applications with Vue.js, React, Node.js, and PostgreSQL. I have a strong foundation in software engineering, data structures, algorithms, and object-oriented programming, along with experience in project management, team coordination, and stakeholder communication.`,
 };
 
 export const socialMediaUrl = {
@@ -41,21 +40,21 @@ export const socialMediaUrl = {
 
 export const workDetails = [
   {
-    Position: "Web Developer Intern",
+    Position: "Full Stack Web Developer Intern",
     Company: "Onero Solution",
     Location: "Indonesia",
     Type: "Internship",
-    Duration: "Februari 2026 – 2027",
-    Description: "Developing web applications using PHP, Quasar, and Node.js. I work on both the front-end and back-end, building APIs and UI components.",
+    Duration: "Feb 2026 – Feb 2027",
+    Description: "Building and maintaining full-stack web and mobile applications with Vue.js, Quasar, Express.js, and PostgreSQL. Work spans a self-serve advertising platform (with Redis/BullMQ background jobs and a wallet payment gateway), a TikTok-inspired short video platform (Kotlin + Jetpack Compose mobile app), and internal admin systems, all shipped with Docker.",
   },
 ];
 
 export const eduDetails = [
   {
-    Position: "Undergraduate in Computer Science",
+    Position: "Bachelor of Computer Science",
     University: "Bina Nusantara University",
     Location: "Indonesia",
-    Duration: "2023 - Present",
+    Duration: "2023 – 2027",
   },
 ];
 
@@ -69,7 +68,6 @@ export const techStackDetails = {
   clanguage: clanguage,
   git: git,
   java: java,
-  csharp: csharp,
   github: github,
   figma: figma,
   nodejs: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
@@ -90,6 +88,7 @@ export const projectDetails = [
     image: projectImage1,
     description: `A travel website to promote tourism in Papua, built with HTML, CSS, and JavaScript.`,
     techstack: "HTML, CSS, JavaScript",
+    demo: "https://papuadventure-sepia.vercel.app/",
   },
   {
     title: "Alflix Streaming Platform",

@@ -9,7 +9,6 @@ const {
   clanguage,
   tailwind,
   java,
-  csharp,
   vscode,
   git,
   github,
@@ -28,7 +27,6 @@ const {
 const SKILLS = [
   { icon: clanguage, title: "C" },
   { icon: java, title: "Java" },
-  { icon: csharp, title: "C#" },
   { icon: html, title: "HTML5" },
   { icon: css, title: "CSS3" },
   { icon: js, title: "JavaScript" },

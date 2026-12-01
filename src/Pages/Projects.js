@@ -18,6 +18,7 @@ function Projects() {
             images={project.images}
             description={project.description}
             techstack={project.techstack}
+            demo={project.demo}
           />
         ))}
       </div>

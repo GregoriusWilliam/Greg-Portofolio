@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 
-function Project({ title, image, images, description, techstack, index = 0 }) {
+function Project({ title, image, images, description, techstack, demo, index = 0 }) {
   const [zoomed, setZoomed] = useState(false);
   const [current, setCurrent] = useState(0);
 
@@ -74,7 +74,21 @@ function Project({ title, image, images, description, techstack, index = 0 }) {
       </div>
 
       <div className="flex flex-col flex-grow p-4">
-        <h3 className="font-semibold leading-snug">{title}</h3>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-semibold leading-snug">{title}</h3>
+          {demo && (
+            <a
+              href={demo}
+              target="_blank"
+              rel="noreferrer noopener"
+              onClick={(e) => e.stopPropagation()}
+              className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md border-2 border-ink bg-[#a5f3c4] font-pixel text-base leading-none shadow-pop-sm transition hover:-translate-y-0.5 hover:shadow-pop active:translate-y-0"
+            >
+              Live Demo
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          )}
+        </div>
         <p className="mt-2 text-sm text-ink/75 leading-relaxed">{description}</p>
 
         <div className="flex flex-wrap gap-1.5 pt-4 mt-auto">
