@@ -101,6 +101,7 @@ export const projectDetails = [
     image: projectImage3,
     description: `An e-commerce platform built with Express.js and Quasar, focusing on product management and user flow.`,
     techstack: "Express.js, Quasar, Node.js",
+    demo: "https://ecommerce-frontend-sooty-rho.vercel.app/",
   },
   {
     title: "Short Video Platform",
